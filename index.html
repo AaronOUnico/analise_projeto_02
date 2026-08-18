@@ -1,446 +1,203 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APS Bubble - Análise e Projeto de Sistemas</title>
-    <style>
-        :root {
-            --primary: #00d2ff;
-            --secondary: #3a7bd5;
-            --bg-dark: #0f172a;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --card-border: rgba(255, 255, 255, 0.12);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APS // Midnight Sun Edition</title>
+  <style>
+    :root {
+      --bg-dark: #0a0314;
+      --sunset-orange: #ff5e36;
+      --sunset-pink: #ff2a85;
+      --midnight-purple: #7928ca;
+      --sun-yellow: #ffcc00;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --text-light: #f8f9fa;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-        }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% -20%, var(--sunset-orange) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--midnight-purple) 0%, transparent 40%);
+    }
 
-        /* Animação de Bolhas de Fundo */
-        .background-bubbles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
+    header {
+      padding: 3rem 1rem;
+      text-align: center;
+      position: relative;
+    }
 
-        .bg-bubble {
-            position: absolute;
-            bottom: -100px;
-            background: radial-gradient(circle at 30% 30%, rgba(0, 210, 255, 0.25), rgba(58, 123, 213, 0.05));
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(2px);
-            animation: floatUp 15s infinite linear;
-        }
+    h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: linear-gradient(45deg, var(--sun-yellow), var(--sunset-pink), var(--sunset-orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(255, 94, 54, 0.3);
+    }
 
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(1);
-                opacity: 0.3;
-            }
-            50% {
-                opacity: 0.7;
-            }
-            100% {
-                transform: translateY(-120vh) scale(1.3);
-                opacity: 0;
-            }
-        }
+    p.subtitle {
+      color: #b3a0cf;
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
 
-        /* Header e Logo de Bolha */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 8%;
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--card-border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
 
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
+    /* Grid de Conceitos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
 
-        /* Logo de Bolha em CSS */
-        .bubble-logo {
-            position: relative;
-            width: 45px;
-            height: 45px;
-        }
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
 
-        .bubble-main {
-            width: 35px;
-            height: 35px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 50%;
-            box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
-            position: absolute;
-            top: 0;
-            left: 0;
-            animation: pulse 3s infinite ease-in-out;
-        }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sunset-pink);
+      box-shadow: 0 10px 30px rgba(255, 42, 133, 0.2);
+    }
 
-        .bubble-small {
-            width: 18px;
-            height: 18px;
-            background: linear-gradient(135deg, #a8ff78, #78ffd6);
-            border-radius: 50%;
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            box-shadow: 0 0 10px rgba(120, 255, 214, 0.5);
-        }
+    .card h3 {
+      color: var(--sun-yellow);
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
 
-        .bubble-shine {
-            width: 8px;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
-            position: absolute;
-            top: 6px;
-            left: 8px;
-        }
+    .card p {
+      color: #d1c4e9;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
+    /* Seção Interativa */
+    .interactive-section {
+      margin-top: 4rem;
+      background: rgba(15, 5, 29, 0.7);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+    }
 
-        .brand-name {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(to right, #ffffff, var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .interactive-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--sunset-orange);
+    }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
+    .btn {
+      background: linear-gradient(90deg, var(--sunset-orange), var(--sunset-pink));
+      border: none;
+      color: white;
+      padding: 0.8rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 94, 54, 0.4);
+      transition: opacity 0.2s;
+    }
 
-        nav a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+    .btn:hover {
+      opacity: 0.9;
+    }
 
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 6rem 8% 4rem;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1.2rem;
-            line-height: 1.2;
-        }
-
-        .hero h1 span {
-            color: var(--primary);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            line-height: 1.6;
-        }
-
-        /* Cards Grid */
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            margin: 4rem 0 2rem;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.8rem;
-            padding: 0 8%;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 2rem;
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.15);
-        }
-
-        .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
-
-        .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.8rem;
-            color: var(--primary);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        /* Simulador Interativo */
-        .interactive-section {
-            margin: 5rem 8%;
-            padding: 3rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            max-width: 1000px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        select, input {
-            width: 100%;
-            padding: 0.8rem;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            color: var(--text-main);
-            outline: none;
-        }
-
-        select:focus, input:focus {
-            border-color: var(--primary);
-        }
-
-        .btn {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            border: none;
-            padding: 0.9rem 2rem;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.3s;
-            width: 100%;
-        }
-
-        .btn:hover {
-            opacity: 0.9;
-        }
-
-        .result-box {
-            margin-top: 1.5rem;
-            padding: 1.2rem;
-            background: rgba(0, 210, 255, 0.1);
-            border-left: 4px solid var(--primary);
-            border-radius: 4px;
-            display: none;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--card-border);
-            margin-top: 5rem;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            nav { display: none; }
-        }
-    </style>
+    .status-box {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      font-family: monospace;
+      color: var(--sun-yellow);
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Bolhas de fundo geradas via CSS/JS -->
-    <div class="background-bubbles" id="bubbleContainer"></div>
+  <header>
+    <h1>Análise &amp; Projeto de Sistemas</h1>
+    <p class="subtitle">Arquitetura de software sob a energia neon de Midnight Sun</p>
+  </header>
 
-    <!-- Topo / Header -->
-    <header>
-        <a href="#" class="logo-container">
-            <div class="bubble-logo">
-                <div class="bubble-main">
-                    <div class="bubble-shine"></div>
-                </div>
-                <div class="bubble-small"></div>
-            </div>
-            <span class="brand-name">APS Bubble</span>
-        </a>
-        <nav>
-            <ul>
-                <li><a href="#fases">Estágios</a></li>
-                <li><a href="#metodologias">Metodologias</a></li>
-                <li><a href="#simulador">Simulador</a></li>
-            </ul>
-        </nav>
-    </header>
+  <main>
+    <div class="grid">
+      <div class="card" onclick="highlightCard(this)">
+        <h3>01. Levantamento de Requisitos</h3>
+        <p>Identificação das necessidades do cliente. Divisão em Requisitos Funcionais (o que o sistema faz) e Não-Funcionais (desempenho, segurança e usabilidade).</p>
+      </div>
 
-    <!-- Hero -->
-    <section class="hero">
-        <h1>Análise e Projeto de <span>Sistemas</span></h1>
-        <p>Acelere a transformação de requisitos complexos em arquiteturas de software eficientes, escaláveis e focadas na experiência do usuário.</p>
+      <div class="card" onclick="highlightCard(this)">
+        <h3>02. Modelagem UML</h3>
+        <p>Visualização da estrutura do sistema através de Diagramas de Casos de Uso, Classe, Sequência e Atividades.</p>
+      </div>
+
+      <div class="card" onclick="highlightCard(this)">
+        <h3>03. Arquitetura de Software</h3>
+        <p>Definição do padrão estrutural (MVC, Microserviços, Event-Driven) para garantir escalabilidade e manutenibilidade.</p>
+      </div>
+
+      <div class="card" onclick="highlightCard(this)">
+        <h3>04. Ciclo de Vida (SDLC)</h3>
+        <p>Escolha da metodologia de desenvolvimento: abordagens tradicionais (Cascata) ou ágeis (Scrum, Kanban).</p>
+      </div>
+    </div>
+
+    <section class="interactive-section">
+      <h2>Simulador de Pipeline de Projeto</h2>
+      <p style="margin-bottom: 1rem; color: #b3a0cf;">Clique para avançar as fases do ciclo de vida do desenvolvimento de sistemas:</p>
+      <button class="btn" onclick="nextPhase()">Avançar Fase</button>
+      <div class="status-box" id="status">Fase Atual: 1. Planejamento e Estudo de Viabilidade</div>
     </section>
+  </main>
 
-    <!-- Fases do Projeto -->
-    <h2 class="section-title" id="fases">Pilares da APS</h2>
-    <section class="cards-grid">
-        <div class="card">
-            <span class="card-icon">🔍</span>
-            <h3>1. Requisitos</h3>
-            <p>Levantamento, engenharia e documentação de requisitos funcionais e não-funcionais com as partes interessadas.</p>
-        </div>
-        <div class="card">
-            <span class="card-icon">📐</span>
-            <h3>2. Modelagem</h3>
-            <p>Criação de diagramas UML (Casos de Uso, Classes, Sequência) para visualização lógica do sistema.</p>
-        </div>
-        <div class="card">
-            <span class="card-icon">🏗️</span>
-            <h3>3. Arquitetura</h3>
-            <p>Definição do padrão arquitetural (Microserviços, Monólito, MVC), banco de dados e escolhas tecnológicas.</p>
-        </div>
-        <div class="card">
-            <span class="card-icon">🧪</span>
-            <h3>4. Validação</h3>
-            <p>Elaboração de planos de testes, prototipagem de alta fidelidade e validação contínua da regra de negócio.</p>
-        </div>
-    </section>
+  <script>
+    const phases = [
+      "1. Planejamento e Estudo de Viabilidade",
+      "2. Análise de Requisitos e Regras de Negócio",
+      "3. Projeto de Arquitetura e Interface (UI/UX)",
+      "4. Implementação e Codificação",
+      "5. Testes de Integração e Homologação",
+      "6. Implantação e Manutenção Contínua"
+    ];
+    let currentPhase = 0;
 
-    <!-- Simulador de Projeto em JS -->
-    <section class="interactive-section" id="simulador">
-        <h2 style="margin-bottom: 1.5rem; text-align: center;">Simulador de Escopo de Projeto</h2>
-        
-        <div class="form-group">
-            <label for="tipoApp">Tipo de Sistema:</label>
-            <select id="tipoApp">
-                <option value="1">Aplicação Web Simples</option>
-                <option value="2">Sistema Empresarial (ERP/CRM)</option>
-                <option value="3">Plataforma de E-commerce / Pagamentos</option>
-            </select>
-        </div>
+    function nextPhase() {
+      currentPhase = (currentPhase + 1) % phases.length;
+      document.getElementById('status').innerText = `Fase Atual: ${phases[currentPhase]}`;
+    }
 
-        <div class="form-group">
-            <label for="qtdTelas">Número estimado de telas/módulos:</label>
-            <input type="number" id="qtdTelas" placeholder="Ex: 8" min="1" value="5">
-        </div>
-
-        <button class="btn" onclick="calcularEstimativa()">Estimar Esforço de Análise</button>
-
-        <div class="result-box" id="resultado">
-            <h4 id="resTitulo">Estimativa do Projeto:</h4>
-            <p id="resTexto" style="margin-top: 0.5rem; color: #e2e8f0;"></p>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 APS Bubble - Análise e Projeto de Sistemas.</p>
-    </footer>
-
-    <script>
-        // 1. Gerador Dinâmico de Bolhas no Fundo
-        function createBubbles() {
-            const container = document.getElementById('bubbleContainer');
-            const bubbleCount = 15;
-
-            for (let i = 0; i < bubbleCount; i++) {
-                const bubble = document.createElement('div');
-                bubble.classList.add('bg-bubble');
-                
-                const size = Math.random() * 80 + 20; // tamanho de 20px a 100px
-                const left = Math.random() * 100; // posição horizontal
-                const delay = Math.random() * 10; // atraso da animação
-                const duration = Math.random() * 10 + 10; // duração de 10s a 20s
-
-                bubble.style.width = `${size}px`;
-                bubble.style.height = `${size}px`;
-                bubble.style.left = `${left}%`;
-                bubble.style.animationDelay = `${delay}s`;
-                bubble.style.animationDuration = `${duration}s`;
-
-                container.appendChild(bubble);
-            }
-        }
-
-        // 2. Lógica do Simulador em JavaScript
-        function calcularEstimativa() {
-            const tipo = parseInt(document.getElementById('tipoApp').value);
-            const telas = parseInt(document.getElementById('qtdTelas').value) || 1;
-            
-            let fatorComplexidade = tipo === 1 ? 4 : tipo === 2 ? 8 : 10;
-            
-            // Horas estimadas para fase de Análise e Projeto
-            const horasAnalise = telas * fatorComplexidade;
-            const diagramasUml = Math.ceil(telas * 1.2);
-            
-            const resultadoBox = document.getElementById('resultado');
-            const resTexto = document.getElementById('resTexto');
-
-            resTexto.innerHTML = `
-                • <strong>Horas sugeridas de Análise/Projeto:</strong> ~${horasAnalise}h<br>
-                • <strong>Diagramas UML previstos:</strong> ~${diagramasUml} modelos<br>
-                • <strong>Recomendação:</strong> ${tipo === 1 ? 'Metodologia Ágil (Scrum/Kanban)' : 'Abordagem Híbrida com prototipagem rápida'}.
-            `;
-            
-            resultadoBox.style.display = 'block';
-        }
-
-        // Inicializar bolhas ao carregar a página
-        window.onload = createBubbles;
-    </script>
+    function highlightCard(element) {
+      document.querySelectorAll('.card').forEach(c => c.style.borderColor = 'var(--glass-border)');
+      element.style.borderColor = 'var(--sun-yellow)';
+    }
+  </script>
 </body>
 </html>
